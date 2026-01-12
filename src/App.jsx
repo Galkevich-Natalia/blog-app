@@ -1,15 +1,22 @@
 import "./App.css";
-import { useState } from "react";
+import { Link, Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-
-    <button onClick={() => setCount((count) => count + 1)}>
-      count is {count}
-    </button>
-
+    <Router>
+      <div>
+        <nav>
+          <Link to="/">Home</Link>
+          <Link to="/about">About</Link>
+        </nav>
+      </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </Router>
   );
 }
 
