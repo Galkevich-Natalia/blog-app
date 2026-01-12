@@ -1,21 +1,19 @@
 import "./App.css";
-import { Link, Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import Home from "./pages/HomePage";
+import About from "./pages/AboutPage";
+import Header from "./components/general/Header/Header";
+import Footer from "./components/general/Footer/Footer";
 
 function App() {
   return (
     <Router>
-      <div>
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-        </nav>
-      </div>
+      <Header title="SPA на React" />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
       </Routes>
+      <Footer />
     </Router>
   );
 }
