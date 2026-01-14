@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import PostCard from "../../components/PostCard.jsx/PostCard.jsx";
+import PostCard from "../../components/PostCard/PostCard.jsx";
 import { POSTS } from "../../constants/posts.js";
 import Header from "../../components/general/Header/Header.jsx";
 import { ContainerPosts } from "./styledHome.js";
@@ -11,6 +11,7 @@ export default function Home() {
     const initPosts = () => {
       setPosts(POSTS);
     };
+
     initPosts();
   }, []);
 
