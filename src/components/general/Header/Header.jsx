@@ -11,6 +11,8 @@ export default function Header({ title }) {
             component="div"
             sx={{ flexGrow: 1 }}
             textAlign="left"
+            display="flex"
+            alignItems="center"
           >
             {title}
           </Typography>

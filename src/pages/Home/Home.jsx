@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import PostCard from "../../components/PostCard/PostCard.jsx";
 import { POSTS } from "../../constants/posts.js";
-import Header from "../../components/general/Header/Header.jsx";
 import { ContainerPosts } from "./styledHome.js";
+import { Typography } from "@mui/material";
 
 export default function Home() {
   const [posts, setPosts] = useState(null);
@@ -17,8 +17,7 @@ export default function Home() {
 
   return (
     <>
-      <Header title="Home" />
-      <h2>Список постов</h2>
+      <Typography variant="h5" sx={{ my: 3 }}>Список постов</Typography>
       <ContainerPosts>
         {posts && posts.map((post) => <PostCard key={post.id} post={post} />)}
       </ContainerPosts>
