@@ -6,6 +6,7 @@ import Footer from "./components/general/Footer/Footer";
 import Header from "./components/general/Header/Header";
 import { ThemeProvider } from "@mui/material";
 import { theme } from "./components/general/theme/Theme";
+import PostCardPage from "./pages/PostCardPage/PostCardPage";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/posts/:id" element={<PostCardPage />} />
             </Routes>
           </div>
 

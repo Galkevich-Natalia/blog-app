@@ -1,11 +1,23 @@
 import { StyledCard } from "./PostCard.styles";
+import { Link } from "react-router-dom";
 
 export default function PostCard({ post }) {
   return (
-    <StyledCard>
-      <h3>{post.title}</h3>
-      <p>{post.description}</p>
-      <span>Автор: {post.author}</span>
-    </StyledCard>
+    <Link
+      key={post.id}
+      to={`/posts/${post.id}`}
+      style={{
+        height: "100%",
+        display: "block",
+        textDecoration: "none",
+        color: "inherit",
+      }}
+    >
+      <StyledCard>
+        <h3>{post.title}</h3>
+        <p>{post.description}</p>
+        <span>Автор: {post.author}</span>
+      </StyledCard>
+    </Link>
   );
 }
