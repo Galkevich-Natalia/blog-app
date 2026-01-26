@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
-import { Typography } from "@mui/material";
+import { Typography, LinearProgress } from "@mui/material";
 
 export default function PostCardPage() {
   const params = useParams();
@@ -28,7 +28,18 @@ export default function PostCardPage() {
   }, [params.id]);
 
   if (loading) {
-    return <p>Loading...</p>;
+    return (
+      <LinearProgress
+        sx={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          zIndex: 2,
+          mt: 15,
+        }}
+      />
+    );
   }
 
   if (error) {

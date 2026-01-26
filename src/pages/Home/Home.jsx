@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import PostCard from "../../components/PostCard/PostCard.jsx";
 import { ContainerPosts } from "./styledHome.js";
-import { Typography } from "@mui/material";
+import { Typography, LinearProgress } from "@mui/material";
 import axios from "axios";
 
 export default function Home() {
@@ -28,7 +28,18 @@ export default function Home() {
   }, []);
 
   if (loading) {
-    return <p>Loading...</p>;
+    return (
+      <LinearProgress
+        sx={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          zIndex: 2,
+          mt: 15,
+        }}
+      />
+    );
   }
 
   if (error) {
@@ -37,7 +48,7 @@ export default function Home() {
 
   return (
     <>
-      <Typography variant="h5" sx={{ my: 3 }}>
+      <Typography variant="h5" sx={{ mt: 2 }}>
         Список постов
       </Typography>
       <ContainerPosts>
