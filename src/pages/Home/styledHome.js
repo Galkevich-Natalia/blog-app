@@ -6,5 +6,5 @@ export const ContainerPosts = styled.div`
   gap: 20px;
   overflow-y: auto;
   flex: 1;
-  padding: 40px 0;
+  margin: 40px 0;
 `;
