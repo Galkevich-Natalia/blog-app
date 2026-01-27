@@ -2,21 +2,26 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import { Typography, LinearProgress } from "@mui/material";
+import Comments from "../../components/general/Comments/Comments";
 
 export default function PostCardPage() {
+  const API_URL = import.meta.env.VITE_API_URL;
   const params = useParams();
   const [post, setPost] = useState(null);
+  const [comments, setComments] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchPost = async () => {
+    const fetchPostAndComments = async () => {
       try {
-        const responce = await axios.get(
-          `https://jsonplaceholder.typicode.com/posts/${params.id}`,
-        );
+        const [postRes, commentsRes] = await Promise.all([
+          axios.get(`${API_URL}/posts/${params.id}`),
+          axios.get(`${API_URL}/posts/${params.id}/comments`),
+        ]);
 
-        setPost(responce.data);
+        setPost(postRes.data);
+        setComments(commentsRes.data);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -24,7 +29,7 @@ export default function PostCardPage() {
       }
     };
 
-    fetchPost();
+    fetchPostAndComments();
   }, [params.id]);
 
   if (loading) {
@@ -62,6 +67,7 @@ export default function PostCardPage() {
       >
         {post.body}
       </Typography>
+      <Comments comments={comments} />
     </>
   );
 }
