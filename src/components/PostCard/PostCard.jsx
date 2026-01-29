@@ -15,7 +15,11 @@ export default function PostCard({ post }) {
     >
       <StyledCard>
         <h3>{post.title}</h3>
-        <p>{post.description}</p>
+        <p>
+          {post?.body?.length > 60
+            ? `${post.body.slice(0, 60)}...`
+            : post?.body}
+        </p>
       </StyledCard>
     </Link>
   );

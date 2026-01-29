@@ -1,8 +1,8 @@
 export default function About() {
   return (
-    <>
-      <h2>This is About us page</h2>
-      <article>
+    <div style={{ textAlign: "center" }}>
+      <h2 style={{padding: "30px 0"}}>This is About us page</h2>
+      <article style={{ lineHeight: "26px" }}>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique unde
         fugit veniam eius, perspiciatis sunt? Corporis qui ducimus quibusdam,
         aliquam dolore excepturi quae. Distinctio enim at eligendi perferendis
@@ -38,6 +38,6 @@ export default function About() {
         impedit, nam facilis libero dolorem dolores sunt inventore perferendis,
         aut sapiente modi nesciunt.
       </article>
-    </>
+    </div>
   );
 }

@@ -12,12 +12,11 @@ export default function Comments({ comments }) {
     <List
       sx={{
         width: "100%",
-        maxWidth: 360,
+        maxWidth: "100%",
         bgcolor: "background.paper",
-        m: "24px auto",
       }}
     >
-      {comments.slice(0, 2).map((comment) => (
+      {comments.map((comment) => (
         <div key={comment.id}>
           <ListItem alignItems="flex-start">
             <ListItemAvatar>

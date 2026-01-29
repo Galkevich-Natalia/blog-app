@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import PostCard from "../../components/PostCard/PostCard.jsx";
 import { ContainerPosts } from "./styledHome.js";
-import { Typography, LinearProgress, Button } from "@mui/material";
+import { Typography, LinearProgress, Button, Box } from "@mui/material";
 import axios from "axios";
 import CreatePostDialog from "../../components/general/CreatePost/CreatePost.jsx";
 
@@ -54,23 +54,24 @@ export default function Home() {
 
   return (
     <>
-      <Button
-        variant="contained"
-        sx={{ width: 200, m: "20px auto" }}
-        onClick={() => setOpen(true)}
-      >
-        Create new post
-      </Button>
+      <Box sx={{ display: "flex", justifyContent: "space-between", mt: "20px" }}>
+        <Typography variant="h5" sx={{ mt: 2, color: "#397e5c" }}>
+          Posts
+        </Typography>
+        <Button
+          variant="contained"
+          sx={{ width: 200 }}
+          onClick={() => setOpen(true)}
+        >
+          Create new post
+        </Button>
 
-      <CreatePostDialog
-        open={open}
-        onClose={() => setOpen(false)}
-        onSubmit={handleAddPost}
-      />
-
-      <Typography variant="h5" sx={{ mt: 2 }}>
-        Posts
-      </Typography>
+        <CreatePostDialog
+          open={open}
+          onClose={() => setOpen(false)}
+          onSubmit={handleAddPost}
+        />
+      </Box>
       <ContainerPosts>
         {posts &&
           posts.map((post) => (
