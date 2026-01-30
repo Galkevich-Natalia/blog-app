@@ -5,9 +5,10 @@ export const postsApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: "https://jsonplaceholder.typicode.com",
   }),
+
   endpoints: (builder) => ({
     getPosts: builder.query({
-      query: () => `/posts`,
+      query: () => "/posts",
     }),
 
     createPost: builder.mutation({
@@ -16,7 +17,21 @@ export const postsApi = createApi({
         method: "POST",
         body: newPost,
       }),
-      invalidatesTags: ["Posts"],
+
+      async onQueryStarted(newPost, { dispatch, queryFulfilled }) {
+        console.log("optimistic start", newPost);
+        const patchResult = dispatch(
+          postsApi.util.updateQueryData("getPosts", undefined, (draft) => {
+            draft.unshift({ ...newPost, id: Date.now() });
+          }),
+        );
+
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
     }),
   }),
 });
