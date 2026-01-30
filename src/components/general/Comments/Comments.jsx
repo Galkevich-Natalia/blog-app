@@ -14,6 +14,7 @@ export default function Comments({ comments }) {
         width: "100%",
         maxWidth: "100%",
         bgcolor: "background.paper",
+        m: "24px 0"
       }}
     >
       {comments.map((comment) => (

@@ -11,6 +11,14 @@ export const postsApi = createApi({
       query: () => "/posts",
     }),
 
+    getPost: builder.query({
+      query: (postId) => `/posts/${postId}`,
+    }),
+
+    getPostComments: builder.query({
+      query: (postId) => `/posts/${postId}/comments`,
+    }),
+
     createPost: builder.mutation({
       query: (newPost) => ({
         url: "/posts",
@@ -19,7 +27,6 @@ export const postsApi = createApi({
       }),
 
       async onQueryStarted(newPost, { dispatch, queryFulfilled }) {
-        console.log("optimistic start", newPost);
         const patchResult = dispatch(
           postsApi.util.updateQueryData("getPosts", undefined, (draft) => {
             draft.unshift({ ...newPost, id: Date.now() });
@@ -36,4 +43,9 @@ export const postsApi = createApi({
   }),
 });
 
-export const { useGetPostsQuery, useCreatePostMutation } = postsApi;
+export const {
+  useGetPostsQuery,
+  useGetPostQuery,
+  useGetPostCommentsQuery,
+  useCreatePostMutation,
+} = postsApi;

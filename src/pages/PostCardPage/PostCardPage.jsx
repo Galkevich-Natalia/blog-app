@@ -1,38 +1,27 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
 import { useParams } from "react-router-dom";
 import { Typography, LinearProgress } from "@mui/material";
 import Comments from "../../components/general/Comments/Comments";
+import {
+  useGetPostCommentsQuery,
+  useGetPostQuery,
+} from "../../services/postsApi";
 
 export default function PostCardPage() {
-  const API_URL = import.meta.env.VITE_API_URL;
   const params = useParams();
-  const [post, setPost] = useState(null);
-  const [comments, setComments] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const postId = params.id;
 
-  useEffect(() => {
-    const fetchPostAndComments = async () => {
-      try {
-        const [postRes, commentsRes] = await Promise.all([
-          axios.get(`${API_URL}/posts/${params.id}`),
-          axios.get(`${API_URL}/posts/${params.id}/comments`),
-        ]);
+  const {
+    data: post,
+    isLoading: isPostLoading,
+    error: postError,
+  } = useGetPostQuery(postId);
+  const {
+    data: comments,
+    isLoading: isCommentsLoading,
+    error: commentsError,
+  } = useGetPostCommentsQuery(postId);
 
-        setPost(postRes.data);
-        setComments(commentsRes.data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPostAndComments();
-  }, [params.id]);
-
-  if (loading) {
+  if (isPostLoading || isCommentsLoading) {
     return (
       <LinearProgress
         sx={{
@@ -47,8 +36,8 @@ export default function PostCardPage() {
     );
   }
 
-  if (error) {
-    return <p>Error: {error}</p>;
+  if (postError || commentsError) {
+    return <p>Error loading post</p>;
   }
 
   if (!post) {
