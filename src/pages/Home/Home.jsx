@@ -3,16 +3,26 @@ import PostCard from "../../components/PostCard/PostCard.jsx";
 import { ContainerPosts } from "./styledHome.js";
 import { Typography, LinearProgress, Button, Box } from "@mui/material";
 import CreatePostDialog from "../../components/general/CreatePost/CreatePost.jsx";
-import { useGetPostsQuery } from "../../services/postsApi.js";
+import {
+  useCreatePostMutation,
+  useGetPostsQuery,
+} from "../../services/postsApi.js";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
 
   const { data: posts, isLoading, error } = useGetPostsQuery();
+  const [createPost, { isLoading: isCreating }] = useCreatePostMutation();
 
   // const handleAddPost = (newPost) => {
   //   setPosts((prev) => [newPost, ...prev]);
   // };
+
+  const handleCreatePost = async (newPost) => {
+    const result = await createPost(newPost);
+    console.log("new post", result);
+    setOpen(false);
+  };
 
   if (isLoading) {
     return (
@@ -53,6 +63,8 @@ export default function Home() {
           open={open}
           onClose={() => setOpen(false)}
           // onSubmit={handleAddPost}
+          onSubmit={handleCreatePost}
+          isLoading={isCreating}
         />
       </Box>
       <ContainerPosts>

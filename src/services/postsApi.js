@@ -9,7 +9,16 @@ export const postsApi = createApi({
     getPosts: builder.query({
       query: () => `/posts`,
     }),
+
+    createPost: builder.mutation({
+      query: (newPost) => ({
+        url: "/posts",
+        method: "POST",
+        body: newPost,
+      }),
+      invalidatesTags: ["Posts"],
+    }),
   }),
 });
 
-export const { useGetPostsQuery } = postsApi;
+export const { useGetPostsQuery, useCreatePostMutation } = postsApi;
