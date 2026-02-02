@@ -16,52 +16,63 @@ The project demonstrates working with routing, global state management using Red
 ## Tech Stack & Dependencies
 
 ### Core Technologies
+
 - React
 - Vite
 - React Router DOM
 - Redux Toolkit (including RTK Query)
 
 ### State Management
+
 - Redux Toolkit — global state management
 - RTK Query — server state management, data fetching, and caching
 
 ### UI & Styling
+
 - Material UI
 - Emotion (`@emotion/react`, `@emotion/styled`)
 - Styled Components
 
 ### Additional Libraries
+
 - React Toastify — user notifications
 
 All dependencies are listed in the `package.json` file.
 
-
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js (v18 or higher recommended)
 - npm
 
 ### Installation & Run
 
 1. Clone the repository:
+
    ```bash
-   git clone <https://github.com/Galkevich-Natalia/blog-app>
+   git clone https://github.com/Galkevich-Natalia/blog-app
+
+   ```
 
 2. Navigate to the project directory:
 
-cd blog-app
+   ```bash
+   cd blog-app
 
+   ```
 
 3. Install dependencies:
 
-npm install
+   ```bash
+   npm install
 
+   ```
 
 4. Run the project in development mode:
-
-npm run dev
-
+   ```bash
+   npm run dev
+   ```
 
 After starting, the application will be available at:
 http://localhost:5173
