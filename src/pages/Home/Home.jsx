@@ -14,13 +14,8 @@ export default function Home() {
   const { data: posts, isLoading, error } = useGetPostsQuery();
   const [createPost, { isLoading: isCreating }] = useCreatePostMutation();
 
-  // const handleAddPost = (newPost) => {
-  //   setPosts((prev) => [newPost, ...prev]);
-  // };
-
   const handleCreatePost = async (newPost) => {
-    const result = await createPost(newPost);
-    console.log("new post", result);
+    await createPost(newPost);
     setOpen(false);
   };
 
@@ -62,7 +57,6 @@ export default function Home() {
         <CreatePostDialog
           open={open}
           onClose={() => setOpen(false)}
-          // onSubmit={handleAddPost}
           onSubmit={handleCreatePost}
           isLoading={isCreating}
         />

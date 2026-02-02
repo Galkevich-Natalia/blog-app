@@ -13,7 +13,7 @@ export default function PostCard({ post }) {
         color: "inherit",
       }}
     >
-      <StyledCard>
+      <StyledCard sx={{ boxSizing: "border-box" }}>
         <h3>{post.title}</h3>
         <p>
           {post?.body?.length > 60

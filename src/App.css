@@ -17,6 +17,5 @@ body {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  /* background-color: #72aa8e8a; */
   background-color: #72aa8e2b;
 }

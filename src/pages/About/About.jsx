@@ -1,7 +1,7 @@
 export default function About() {
   return (
     <div style={{ textAlign: "center" }}>
-      <h2 style={{padding: "30px 0"}}>This is About us page</h2>
+      <h2 style={{ padding: "30px 0" }}>This is About us page</h2>
       <article style={{ lineHeight: "26px" }}>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique unde
         fugit veniam eius, perspiciatis sunt? Corporis qui ducimus quibusdam,
