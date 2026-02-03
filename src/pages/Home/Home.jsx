@@ -62,10 +62,7 @@ export default function Home() {
         />
       </Box>
       <ContainerPosts>
-        {posts &&
-          posts.map((post) => (
-            <PostCard key={post.id} post={post} sx={{ height: "100%" }} />
-          ))}
+        {posts && posts.map((post) => <PostCard key={post.id} post={post} />)}
       </ContainerPosts>
     </>
   );

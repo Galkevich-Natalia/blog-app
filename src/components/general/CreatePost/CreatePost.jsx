@@ -9,21 +9,22 @@ import {
 } from "@mui/material";
 
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 export default function CreatePostDialog({ open, onClose, onSubmit }) {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+  const [state, setState] = useState({
+    title: "",
+    content: "",
+  });
 
   const handleSubmit = () => {
-    const newPost = { title, content };
+    const newPost = { title: state.title, content: state.content };
 
     onSubmit(newPost);
 
     toast.success("Post created");
 
-    setTitle("");
-    setContent("");
+    setState({ title: "", content: "" });
+
     onClose();
   };
 
@@ -38,8 +39,10 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
             margin="dense"
             label="Title"
             fullWidth
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            value={state.title}
+            onChange={(e) =>
+              setState((prev) => ({ ...prev, title: e.target.value }))
+            }
           />
 
           <TextField
@@ -48,8 +51,10 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
             fullWidth
             multiline
             rows={4}
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
+            value={state.content}
+            onChange={(e) =>
+              setState((prev) => ({ ...prev, content: e.target.value }))
+            }
           />
         </DialogContent>
 
@@ -58,7 +63,7 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
           <Button
             variant="contained"
             onClick={handleSubmit}
-            disabled={!title || !content}
+            disabled={!state.title || !state.content}
           >
             Create
           </Button>

@@ -15,10 +15,21 @@ export default function PostCard({ post }) {
     >
       <StyledCard sx={{ boxSizing: "border-box" }}>
         <h3>{post.title}</h3>
-        <p>
-          {post?.body?.length > 60
-            ? `${post.body.slice(0, 60)}...`
-            : post?.body}
+        <p
+          style={{
+            width: "225px",
+            padding: 0,
+            overflow: "hidden",
+            position: "relative",
+            margin: "0 5px 0 5px",
+            textDecoration: "none",
+            color: "#000",
+            display: "-webkit-box",
+            WebkitBoxOrient: "vertical",
+            WebkitLineClamp: 3,
+          }}
+        >
+          {post.body}
         </p>
       </StyledCard>
     </Link>

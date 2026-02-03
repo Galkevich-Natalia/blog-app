@@ -6,19 +6,32 @@ import ListItemAvatar from "@mui/material/ListItemAvatar";
 import Avatar from "@mui/material/Avatar";
 import Typography from "@mui/material/Typography";
 import remyAvatar from "../../../images/avatar/1.jpg";
+import { useParams } from "react-router-dom";
+import { useGetPostCommentsQuery } from "../../../services/postsApi";
+import React from "react";
 
-export default function Comments({ comments }) {
+export default function Comments() {
+  const params = useParams();
+  const postId = params.id;
+
+  const { data: comments, error: commentsError } =
+    useGetPostCommentsQuery(postId);
+
+  if (commentsError) {
+    return <p>Error loading comments</p>;
+  }
+
   return (
     <List
       sx={{
         width: "100%",
         maxWidth: "100%",
         bgcolor: "background.paper",
-        m: "24px 0"
+        m: "24px 0",
       }}
     >
-      {comments.map((comment) => (
-        <div key={comment.id}>
+      {comments?.map((comment, index) => (
+        <React.Fragment key={comment.id}>
           <ListItem alignItems="flex-start">
             <ListItemAvatar>
               <Avatar src={remyAvatar} alt="User" />
@@ -32,8 +45,10 @@ export default function Comments({ comments }) {
             />
           </ListItem>
 
-          <Divider variant="inset" component="li" />
-        </div>
+          {index === comments.length - 1 ? null : (
+            <Divider variant="inset" component="li" />
+          )}
+        </React.Fragment>
       ))}
     </List>
   );

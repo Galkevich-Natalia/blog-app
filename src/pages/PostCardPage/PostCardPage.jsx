@@ -1,10 +1,9 @@
 import { useParams } from "react-router-dom";
 import { Typography, LinearProgress } from "@mui/material";
 import Comments from "../../components/general/Comments/Comments";
-import {
-  useGetPostCommentsQuery,
-  useGetPostQuery,
-} from "../../services/postsApi";
+import { useGetPostQuery } from "../../services/postsApi";
+
+import NotFound from "../NotFound/NotFound";
 
 export default function PostCardPage() {
   const params = useParams();
@@ -15,13 +14,8 @@ export default function PostCardPage() {
     isLoading: isPostLoading,
     error: postError,
   } = useGetPostQuery(postId);
-  const {
-    data: comments,
-    isLoading: isCommentsLoading,
-    error: commentsError,
-  } = useGetPostCommentsQuery(postId);
 
-  if (isPostLoading || isCommentsLoading) {
+  if (isPostLoading) {
     return (
       <LinearProgress
         sx={{
@@ -36,12 +30,8 @@ export default function PostCardPage() {
     );
   }
 
-  if (postError || commentsError) {
-    return <p>Error loading post</p>;
-  }
-
-  if (!post) {
-    return <p>Post not found</p>;
+  if (postError?.status === 404) {
+    return <NotFound />;
   }
 
   return (
@@ -56,7 +46,7 @@ export default function PostCardPage() {
       >
         {post.body}
       </Typography>
-      <Comments comments={comments} />
+      <Comments />
     </>
   );
 }

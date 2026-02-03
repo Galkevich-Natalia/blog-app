@@ -3,19 +3,3 @@ body {
   height: 100%;
   margin: 0;
 }
-
-.app {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.page {
-  padding: 0 20px;
-  flex: 1;
-  height: calc(100vh - 64px - 52px);
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  background-color: #72aa8e2b;
-}

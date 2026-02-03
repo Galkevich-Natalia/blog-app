@@ -11,6 +11,8 @@ import { Provider } from "react-redux";
 import { store } from "./app/store";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { AppRoot, Page } from "../App.styles";
+import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
   return (
@@ -18,18 +20,19 @@ function App() {
       <ThemeProvider theme={theme}>
         <ToastContainer position="top-right" autoClose={3000} />
         <Router>
-          <div className="app">
+          <AppRoot>
             <Header title="Logo" />
-            <div className="page">
+            <Page>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/posts/:id" element={<PostCardPage />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
-            </div>
+            </Page>
 
             <Footer />
-          </div>
+          </AppRoot>
         </Router>
       </ThemeProvider>
     </Provider>
