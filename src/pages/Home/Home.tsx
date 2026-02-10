@@ -1,8 +1,8 @@
 import { useState } from "react";
-import PostCard from "../../components/PostCard/PostCard";
+import PostCard from "../../components/posts/PostCard/PostCard";
 import { ContainerPosts } from "./Home.styles";
 import { Typography, LinearProgress, Button, Box } from "@mui/material";
-import CreatePostDialog from "../../components/general/CreatePost/CreatePost";
+import CreatePostDialog from "../../components/posts/CreatePost/CreatePost";
 import {
   useCreatePostMutation,
   useGetPostsQuery,

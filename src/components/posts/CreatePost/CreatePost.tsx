@@ -40,6 +40,11 @@ export default function CreatePostDialog({
     setState({ title: "", body: "" });
   };
 
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    setState((prev) => ({ ...prev, [name]: value }));
+  };
+
   return (
     <>
       <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
@@ -51,10 +56,9 @@ export default function CreatePostDialog({
             margin="dense"
             label="Title"
             fullWidth
+            name="title"
             value={state.title}
-            onChange={(e) =>
-              setState((prev) => ({ ...prev, title: e.target.value }))
-            }
+            onChange={handleChange}
           />
 
           <TextField
@@ -63,10 +67,9 @@ export default function CreatePostDialog({
             fullWidth
             multiline
             rows={4}
+            name="body"
             value={state.body}
-            onChange={(e) =>
-              setState((prev) => ({ ...prev, body: e.target.value }))
-            }
+            onChange={handleChange}
           />
         </DialogContent>
 

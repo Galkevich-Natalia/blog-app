@@ -14,10 +14,9 @@ export default function Comments() {
   const params = useParams();
   const postId = params.id;
 
-  const { data: comments, error: commentsError } =
-    useGetPostCommentsQuery(postId);
+  const { data: comments, error } = useGetPostCommentsQuery(postId);
 
-  if (commentsError) {
+  if (error) {
     return <p>Error loading comments</p>;
   }
 

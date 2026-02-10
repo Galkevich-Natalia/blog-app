@@ -1,11 +1,11 @@
 import { useParams } from "react-router-dom";
 import { Typography, LinearProgress } from "@mui/material";
-import Comments from "../../components/general/Comments/Comments";
+import Comments from "../../components/comments/Comments/Comments";
 import { useGetPostQuery } from "../../services/postsApi";
 
 import NotFound from "../NotFound/NotFound";
 
-export default function PostCardPage() {
+export default function PostDetails() {
   const params = useParams();
   const postId = params.id;
 
