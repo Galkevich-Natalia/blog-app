@@ -9,13 +9,9 @@ export default function PostCardPage() {
   const params = useParams();
   const postId = params.id;
 
-  const {
-    data: post,
-    isLoading: isPostLoading,
-    error: postError,
-  } = useGetPostQuery(postId);
+  const { data: post, isLoading, error } = useGetPostQuery(postId);
 
-  if (isPostLoading) {
+  if (isLoading) {
     return (
       <LinearProgress
         sx={{
@@ -30,21 +26,21 @@ export default function PostCardPage() {
     );
   }
 
-  if (postError?.status === 404) {
+  if (error) {
     return <NotFound />;
   }
 
   return (
     <>
       <Typography variant="h4" sx={{ py: 5 }}>
-        {post.title}
+        {post?.title}
       </Typography>
       <Typography
         sx={{
           "& p": { mb: 2 },
         }}
       >
-        {post.body}
+        {post?.body}
       </Typography>
       <Comments />
     </>

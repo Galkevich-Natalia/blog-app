@@ -9,23 +9,35 @@ import {
 } from "@mui/material";
 
 import { toast } from "react-toastify";
+import { CreatePost } from "../../../types";
 
-export default function CreatePostDialog({ open, onClose, onSubmit }) {
-  const [state, setState] = useState({
+type CreatePostDialogProps = {
+  open: boolean;
+  onClose: () => void;
+  onSubmit: (newPost: CreatePost) => Promise<void>;
+};
+
+type DataFromDialog = {
+  title: string;
+  body: string;
+};
+
+export default function CreatePostDialog({
+  open,
+  onClose,
+  onSubmit,
+}: CreatePostDialogProps) {
+  const [state, setState] = useState<DataFromDialog>({
     title: "",
-    content: "",
+    body: "",
   });
 
-  const handleSubmit = () => {
-    const newPost = { title: state.title, content: state.content };
-
-    onSubmit(newPost);
+  const handleSubmit = async () => {
+    await onSubmit(state);
 
     toast.success("Post created");
 
-    setState({ title: "", content: "" });
-
-    onClose();
+    setState({ title: "", body: "" });
   };
 
   return (
@@ -51,9 +63,9 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
             fullWidth
             multiline
             rows={4}
-            value={state.content}
+            value={state.body}
             onChange={(e) =>
-              setState((prev) => ({ ...prev, content: e.target.value }))
+              setState((prev) => ({ ...prev, body: e.target.value }))
             }
           />
         </DialogContent>
@@ -63,7 +75,7 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
           <Button
             variant="contained"
             onClick={handleSubmit}
-            disabled={!state.title || !state.content}
+            disabled={!state.title || !state.body}
           >
             Create
           </Button>

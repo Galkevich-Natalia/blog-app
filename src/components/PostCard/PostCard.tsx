@@ -1,7 +1,12 @@
 import { StyledCard } from "./PostCard.styles";
 import { Link } from "react-router-dom";
+import { Post } from "../../types/posts";
 
-export default function PostCard({ post }) {
+type PostCardProps = {
+  post: Post;
+};
+
+export default function PostCard({ post }: PostCardProps) {
   return (
     <Link
       key={post.id}
