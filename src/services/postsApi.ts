@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { Post, CreatePost, Comment } from "../types";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -9,19 +10,19 @@ export const postsApi = createApi({
   }),
 
   endpoints: (builder) => ({
-    getPosts: builder.query({
+    getPosts: builder.query<Post[], void>({
       query: () => "/posts",
     }),
 
-    getPost: builder.query({
+    getPost: builder.query<Post, string | undefined>({
       query: (postId) => `/posts/${postId}`,
     }),
 
-    getPostComments: builder.query({
+    getPostComments: builder.query<Comment[], string | undefined>({
       query: (postId) => `/posts/${postId}/comments`,
     }),
 
-    createPost: builder.mutation({
+    createPost: builder.mutation<Post, CreatePost>({
       query: (newPost) => ({
         url: "/posts",
         method: "POST",

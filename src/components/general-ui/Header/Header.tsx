@@ -1,7 +1,11 @@
 import { AppBar, Toolbar, Box, Typography, Button } from "@mui/material";
 import { NavLink } from "react-router-dom";
 
-export default function Header({ title }) {
+type HeaderProps = {
+  title: string;
+};
+
+export default function Header({ title }: HeaderProps) {
   return (
     <AppBar position="static">
       <Toolbar>

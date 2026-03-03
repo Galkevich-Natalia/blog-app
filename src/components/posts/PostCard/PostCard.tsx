@@ -1,7 +1,12 @@
-import { StyledCard } from "./PostCard.styles";
+import { StyledCard, StyledBody } from "./PostCard.styles";
 import { Link } from "react-router-dom";
+import { Post } from "../../../types/posts";
 
-export default function PostCard({ post }) {
+type PostCardProps = {
+  post: Post;
+};
+
+export default function PostCard({ post }: PostCardProps) {
   return (
     <Link
       key={post.id}
@@ -15,11 +20,7 @@ export default function PostCard({ post }) {
     >
       <StyledCard sx={{ boxSizing: "border-box" }}>
         <h3>{post.title}</h3>
-        <p>
-          {post?.body?.length > 60
-            ? `${post.body.slice(0, 60)}...`
-            : post?.body}
-        </p>
+        <StyledBody>{post.body}</StyledBody>
       </StyledCard>
     </Link>
   );

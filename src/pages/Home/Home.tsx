@@ -1,20 +1,22 @@
 import { useState } from "react";
-import PostCard from "../../components/PostCard/PostCard.jsx";
-import { ContainerPosts } from "./styledHome.js";
+import PostCard from "../../components/posts/PostCard/PostCard";
+import { ContainerPosts } from "./Home.styles";
 import { Typography, LinearProgress, Button, Box } from "@mui/material";
-import CreatePostDialog from "../../components/general/CreatePost/CreatePost.jsx";
+import CreatePostDialog from "../../components/posts/CreatePost/CreatePost";
 import {
   useCreatePostMutation,
   useGetPostsQuery,
-} from "../../services/postsApi.js";
+} from "../../services/postsApi";
+
+import { CreatePost } from "../../types";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
 
-  const { data: posts, isLoading, error } = useGetPostsQuery();
-  const [createPost, { isLoading: isCreating }] = useCreatePostMutation();
+  const { data: posts, isLoading, error } = useGetPostsQuery(undefined);
+  const [createPost] = useCreatePostMutation();
 
-  const handleCreatePost = async (newPost) => {
+  const handleCreatePost = async (newPost: CreatePost) => {
     await createPost(newPost);
     setOpen(false);
   };
@@ -35,7 +37,7 @@ export default function Home() {
   }
 
   if (error) {
-    return <p>Error: {error}</p>;
+    return <p>Something went wrong</p>;
   }
 
   return (
@@ -58,14 +60,10 @@ export default function Home() {
           open={open}
           onClose={() => setOpen(false)}
           onSubmit={handleCreatePost}
-          isLoading={isCreating}
         />
       </Box>
       <ContainerPosts>
-        {posts &&
-          posts.map((post) => (
-            <PostCard key={post.id} post={post} sx={{ height: "100%" }} />
-          ))}
+        {posts && posts.map((post) => <PostCard key={post.id} post={post} />)}
       </ContainerPosts>
     </>
   );

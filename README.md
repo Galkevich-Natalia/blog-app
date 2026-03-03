@@ -39,6 +39,21 @@ The project demonstrates working with routing, global state management using Red
 
 All dependencies are listed in the `package.json` file.
 
+## Environment Variables
+
+The project uses environment variable stored in a `.env` file.
+
+The `.env` file is added to `.gitignore` and is **not included in the repository**.
+
+### Creating a `.env` file
+
+1. Create a `.env` file in the root of the project
+2. Add the following variable:
+
+````env
+VITE_API_URL=https://jsonplaceholder.typicode.com
+
+
 ## Getting Started
 
 ### Prerequisites
@@ -53,7 +68,7 @@ All dependencies are listed in the `package.json` file.
    ```bash
    git clone https://github.com/Galkevich-Natalia/blog-app
 
-   ```
+````
 
 2. Navigate to the project directory:
 

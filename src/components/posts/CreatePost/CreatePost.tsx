@@ -9,22 +9,40 @@ import {
 } from "@mui/material";
 
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { CreatePost } from "../../../types";
 
-export default function CreatePostDialog({ open, onClose, onSubmit }) {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+type CreatePostDialogProps = {
+  open: boolean;
+  onClose: () => void;
+  onSubmit: (newPost: CreatePost) => Promise<void>;
+};
 
-  const handleSubmit = () => {
-    const newPost = { title, content };
+type DataFromDialog = {
+  title: string;
+  body: string;
+};
 
-    onSubmit(newPost);
+export default function CreatePostDialog({
+  open,
+  onClose,
+  onSubmit,
+}: CreatePostDialogProps) {
+  const [state, setState] = useState<DataFromDialog>({
+    title: "",
+    body: "",
+  });
+
+  const handleSubmit = async () => {
+    await onSubmit(state);
 
     toast.success("Post created");
 
-    setTitle("");
-    setContent("");
-    onClose();
+    setState({ title: "", body: "" });
+  };
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    setState((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
@@ -38,8 +56,9 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
             margin="dense"
             label="Title"
             fullWidth
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            name="title"
+            value={state.title}
+            onChange={handleChange}
           />
 
           <TextField
@@ -48,8 +67,9 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
             fullWidth
             multiline
             rows={4}
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
+            name="body"
+            value={state.body}
+            onChange={handleChange}
           />
         </DialogContent>
 
@@ -58,7 +78,7 @@ export default function CreatePostDialog({ open, onClose, onSubmit }) {
           <Button
             variant="contained"
             onClick={handleSubmit}
-            disabled={!title || !content}
+            disabled={!state.title || !state.body}
           >
             Create
           </Button>
